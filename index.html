@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скарби року: Операція "Розблокування літа"</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Cyber/Retro Style -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Comfortaa', cursive;
+        }
+        .mono-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Matrix screen effect */
+        .matrix-bg {
+            background-color: #050b05;
+            background-image: linear-gradient(rgba(0, 15, 0, 0.75), rgba(0, 15, 0, 0.75)),
+                              linear-gradient(90deg, rgba(0, 30, 0, 0.1) 1px, transparent 1px),
+                              linear-gradient(rgba(0, 30, 0, 0.1) 1px, transparent 1px);
+            background-size: 100% 100%, 20px 20px, 20px 20px;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1e0d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER: Global Status -->
+    <header class="bg-slate-950 border-b border-emerald-500/30 p-4 sticky top-0 z-50 shadow-lg backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-emerald-500/20 rounded-lg border border-emerald-500 text-emerald-400 animate-pulse">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide text-emerald-400">СКАРБИ РОКУ: 5 КЛАС</h1>
+                    <p class="text-xs text-slate-400">Місія: Деактивація вірусу "Блокатор Літа"</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 w-full md:w-auto justify-end">
+                <!-- Currency -->
+                <div class="bg-amber-500/10 border border-amber-500/50 rounded-full px-4 py-2 flex items-center gap-2 shadow-inner">
+                    <span class="text-xl">💎</span>
+                    <span class="text-xs text-amber-300 font-semibold">Баланс:</span>
+                    <span id="score-display" class="font-bold text-amber-400 text-lg mono-font">0</span>
+                    <span class="text-xs text-amber-400">Розумників</span>
+                </div>
+
+                <!-- Virus status -->
+                <div class="bg-red-950/40 border border-red-500/40 rounded-full px-4 py-2 flex items-center gap-3">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                    </span>
+                    <div class="text-right">
+                        <div class="text-[10px] text-red-400 uppercase font-bold tracking-widest">Вірус активний</div>
+                        <div class="text-sm font-black text-red-500 mono-font" id="virus-level">Загроза: 100%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6">
+        
+        <!-- INTRO SCREEN -->
+        <div id="screen-intro" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10">
+                <svg class="w-80 h-80 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+            </div>
+            
+            <div class="relative z-10 max-w-3xl">
+                <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Привітання від Вчителя</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 mt-4 mb-6">
+                    Врятуйте канікули від кіберзагрози!
+                </h2>
+                <p class="text-slate-300 text-lg leading-relaxed mb-6">
+                    Привіт, юні хакери та ІТ-експерти 5 класу! Злий вірус <span class="text-red-400 font-semibold">"Lock-Summer-2026"</span> зашифрував шкільний сервер та заблокував наступ літніх канікул.
+                </p>
+                <div class="space-y-4 mb-8 text-slate-400 text-sm">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl">💰</span>
+                        <p><strong>Етап 1: Аукціон знань.</strong> Дайте відповіді на запитання з інформатики за весь рік, заробляйте валюту <strong>"Розумники"</strong> та викуповуйте корисні призи чи підказки.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl">💻</span>
+                        <p><strong>Етап 2: Matrix-Термінал.</strong> Спробуйте зламати захист вірусу, вирішуючи практичні завдання на алгоритми та логіку. Кожна перемога знижує загрозу!</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl mb-8">
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2" for="team-name">Введіть ім'я або назву вашої команди:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="team-name" placeholder="СуперХакер5 / Команда_А..." class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-emerald-400 focus:outline-none focus:border-emerald-500 flex-grow mono-font">
+                        <button onclick="startQuest()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-lg transition-all transform active:scale-95 flex items-center gap-2">
+                            Почати місію 🚀
+                        </button>
+                    </div>
+                    <p id="intro-error" class="text-red-400 text-xs mt-2 hidden">Будь ласка, введіть ім'я для початку!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN GAMEPLAY BOARD (HIDDEN AT START) -->
+        <div id="gameplay-area" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- LEFT PANEL: Navigation & Terminal Logs -->
+            <div class="lg:col-span-1 flex flex-col gap-6">
+                <!-- Progress Card -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 shadow-xl">
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Навігація по Місії</h3>
+                    <div class="space-y-3">
+                        <button id="nav-btn-auction" onclick="switchTab('auction')" class="w-full text-left p-3 rounded-xl transition-all flex items-center gap-3 border bg-slate-900 text-white border-slate-700 hover:bg-slate-900">
+                            <span class="text-xl">💰</span>
+                            <div>
+                                <div class="font-bold text-sm">Аукціон знань</div>
+                                <div class="text-xs text-slate-400">Заробіток Розумників</div>
+                            </div>
+                        </button>
+                        
+                        <button id="nav-btn-shop" onclick="switchTab('shop')" class="w-full text-left p-3 rounded-xl transition-all flex items-center gap-3 border bg-slate-950 text-slate-400 border-slate-900 hover:bg-slate-900/40">
+                            <span class="text-xl">🛒</span>
+                            <div>
+                                <div class="font-bold text-sm">Секретний магазин</div>
+                                <div class="text-xs text-slate-400">Обмін на підказки та бонуси</div>
+                            </div>
+                        </button>
+
+                        <button id="nav-btn-matrix" onclick="switchTab('matrix')" class="w-full text-left p-3 rounded-xl transition-all flex items-center gap-3 border bg-slate-950 text-slate-400 border-slate-900 hover:bg-slate-900/40">
+                            <span class="text-xl">👾</span>
+                            <div>
+                                <div class="font-bold text-sm">Matrix-Термінал</div>
+                                <div class="text-xs text-slate-400">Фінальне розкодування системи</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live System Terminal (Visual Feedback) -->
+                <div class="bg-black border border-emerald-500/20 rounded-2xl p-5 flex-grow flex flex-col min-h-[250px] shadow-xl relative">
+                    <div class="flex justify-between items-center border-b border-emerald-500/20 pb-2 mb-3">
+                        <span class="text-xs font-bold text-emerald-500 uppercase tracking-wider mono-font flex items-center gap-2">
+                            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            Live-Термінал
+                        </span>
+                        <span class="text-[10px] text-slate-500 mono-font">v1.5.0-safe</span>
+                    </div>
+                    <div id="terminal-logs" class="mono-font text-xs text-emerald-400 space-y-2 overflow-y-auto flex-grow max-h-[200px]">
+                        <!-- Dynamic Logs -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Interactive Content Area (Tabs) -->
+            <div class="lg:col-span-2">
+                
+                <!-- TAB 1: KNOWLEDGE AUCTION -->
+                <div id="tab-auction" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+                    <div class="border-b border-slate-800 pb-4">
+                        <h2 class="text-2xl font-bold text-amber-400 flex items-center gap-2">
+                            <span>💰</span> Аукціон знань: Отримай "Розумники"
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-1">Обирайте лоти, давайте правильні відповіді та заробляйте бали для купівлі підказок!</p>
+                    </div>
+
+                    <!-- Question Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="auction-lots">
+                        <!-- Lot 1 -->
+                        <div id="lot-card-1" class="border border-slate-800 bg-slate-900/50 p-4 rounded-xl flex flex-col justify-between transition-all hover:border-amber-500/40">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="bg-blue-500/20 text-blue-400 text-[10px] font-bold px-2 py-0.5 rounded">Безпечний Інтернет</span>
+                                    <span class="text-amber-400 font-bold text-sm mono-font">+15 💎</span>
+                                </div>
+                                <h4 class="font-bold text-slate-200 text-sm mb-1">Лот №1: Таємничий лист</h4>
+                                <p class="text-xs text-slate-400 mb-4">На пошту прийшов лист: "Ви виграли мільйон! Натисніть сюди". Що треба зробити?</p>
+                            </div>
+                            <button onclick="openLot(1)" id="lot-btn-1" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 font-bold text-xs py-2 rounded-lg transition-all">
+                                Зробити ставку знань
+                            </button>
+                        </div>
+
+                        <!-- Lot 2 -->
+                        <div id="lot-card-2" class="border border-slate-800 bg-slate-900/50 p-4 rounded-xl flex flex-col justify-between transition-all hover:border-amber-500/40">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="bg-purple-500/20 text-purple-400 text-[10px] font-bold px-2 py-0.5 rounded">Пристрої комп'ютера</span>
+                                    <span class="text-amber-400 font-bold text-sm mono-font">+20 💎</span>
+                                </div>
+                                <h4 class="font-bold text-slate-200 text-sm mb-1">Лот №2: "Мозок" комп'ютера</h4>
+                                <p class="text-xs text-slate-400 mb-4">Який пристрій відповідає за обробку інформації та керування всіма іншими деталями?</p>
+                            </div>
+                            <button onclick="openLot(2)" id="lot-btn-2" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 font-bold text-xs py-2 rounded-lg transition-all">
+                                Зробити ставку знань
+                            </button>
+                        </div>
+
+                        <!-- Lot 3 -->
+                        <div id="lot-card-3" class="border border-slate-800 bg-slate-900/50 p-4 rounded-xl flex flex-col justify-between transition-all hover:border-amber-500/40">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded">Алгоритми Scratch</span>
+                                    <span class="text-amber-400 font-bold text-sm mono-font">+25 💎</span>
+                                </div>
+                                <h4 class="font-bold text-slate-200 text-sm mb-1">Лот №3: Рудий Спрайт</h4>
+                                <p class="text-xs text-slate-400 mb-4">Як називається конструкція в Scratch, що повторює команди певну кількість разів?</p>
+                            </div>
+                            <button onclick="openLot(3)" id="lot-btn-3" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 font-bold text-xs py-2 rounded-lg transition-all">
+                                Зробити ставку знань
+                            </button>
+                        </div>
+
+                        <!-- Lot 4 -->
+                        <div id="lot-card-4" class="border border-slate-800 bg-slate-900/50 p-4 rounded-xl flex flex-col justify-between transition-all hover:border-amber-500/40">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="bg-pink-500/20 text-pink-400 text-[10px] font-bold px-2 py-0.5 rounded">Текстові редактори</span>
+                                    <span class="text-amber-400 font-bold text-sm mono-font">+15 💎</span>
+                                </div>
+                                <h4 class="font-bold text-slate-200 text-sm mb-1">Лот №4: Клавіші-рятівники</h4>
+                                <p class="text-xs text-slate-400 mb-4">Яка комбінація клавіш допомагає швидко скопіювати виділений текст в буфер обміну?</p>
+                            </div>
+                            <button onclick="openLot(4)" id="lot-btn-4" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 font-bold text-xs py-2 rounded-lg transition-all">
+                                Зробити ставку знань
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Active Lot Detail / Modal Zone -->
+                    <div id="lot-question-box" class="hidden bg-slate-900 border-2 border-amber-500/50 rounded-xl p-5 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-lg text-amber-300" id="active-lot-title">Запитання лоту</h3>
+                            <button onclick="closeLot()" class="text-slate-400 hover:text-white">✕ Закрити</button>
+                        </div>
+                        <p id="active-lot-question" class="text-slate-200 text-sm"></p>
+                        
+                        <!-- Answers (Radio buttons) -->
+                        <div class="space-y-2" id="active-lot-options">
+                            <!-- Injected JS options -->
+                        </div>
+
+                        <div class="flex justify-between items-center pt-2">
+                            <p id="lot-feedback" class="text-xs font-semibold"></p>
+                            <button onclick="submitLotAnswer()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2 rounded-lg text-sm transition-all">
+                                Надіслати відповідь
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: SECRET SHOP -->
+                <div id="tab-shop" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6 hidden">
+                    <div class="border-b border-slate-800 pb-4">
+                        <h2 class="text-2xl font-bold text-indigo-400 flex items-center gap-2">
+                            <span>🛒</span> Секретний магазин "Розумників"
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-1">Витрачайте зароблені «Розумники» на круті призи або спеціальні коди деактивації!</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Shop Item 1 -->
+                        <div class="border border-slate-800 bg-slate-900/40 p-4 rounded-xl flex justify-between items-center gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-200 text-sm">💾 Антивірусний щит</h4>
+                                <p class="text-xs text-slate-400 mt-1">Знижує рівень загрози вірусу відразу на 15%.</p>
+                                <span class="inline-block mt-2 text-xs bg-amber-500/15 text-amber-400 px-2 py-0.5 rounded font-mono">Ціна: 20 💎</span>
+                            </div>
+                            <button onclick="buyItem('shield', 20)" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-all shrink-0">
+                                Придбати
+                            </button>
+                        </div>
+
+                        <!-- Shop Item 2 -->
+                        <div class="border border-slate-800 bg-slate-900/40 p-4 rounded-xl flex justify-between items-center gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-200 text-sm">🔑 Секретний код "Terminal-bypass"</h4>
+                                <p class="text-xs text-slate-400 mt-1">Підкаже правильну відповідь у фінальному випробуванні.</p>
+                                <span class="inline-block mt-2 text-xs bg-amber-500/15 text-amber-400 px-2 py-0.5 rounded font-mono">Ціна: 35 💎</span>
+                            </div>
+                            <button onclick="buyItem('code', 35)" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-all shrink-0">
+                                Придбати
+                            </button>
+                        </div>
+
+                        <!-- Shop Item 3 -->
+                        <div class="border border-slate-800 bg-slate-900/40 p-4 rounded-xl flex justify-between items-center gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-200 text-sm">🏅 Звання "Cyber-Master"</h4>
+                                <p class="text-xs text-slate-400 mt-1">Сертифікат з відзнакою від вчителя у кінці квесту!</p>
+                                <span class="inline-block mt-2 text-xs bg-amber-500/15 text-amber-400 px-2 py-0.5 rounded font-mono">Ціна: 40 💎</span>
+                            </div>
+                            <button onclick="buyItem('certificate', 40)" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-all shrink-0">
+                                Придбати
+                            </button>
+                        </div>
+
+                        <!-- Shop Item 4 -->
+                        <div class="border border-slate-800 bg-slate-900/40 p-4 rounded-xl flex justify-between items-center gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-200 text-sm">🍦 "Талісман Канікул"</h4>
+                                <p class="text-xs text-slate-400 mt-1">Кумедний талісман, який дає +10 додаткових очок у фіналі.</p>
+                                <span class="inline-block mt-2 text-xs bg-amber-500/15 text-amber-400 px-2 py-0.5 rounded font-mono">Ціна: 15 💎</span>
+                            </div>
+                            <button onclick="buyItem('talisman', 15)" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-all shrink-0">
+                                Придбати
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Inventory display -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Ваш рюкзак придбаних речей:</h4>
+                        <div id="inventory-list" class="flex flex-wrap gap-2 text-xs text-slate-300">
+                            <span class="text-slate-500 italic">Поки що пусто... Заробіть гроші на Аукціоні!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: MATRIX TERMINAL -->
+                <div id="tab-matrix" class="matrix-bg border border-emerald-500/40 rounded-2xl p-6 shadow-2xl space-y-6 hidden">
+                    <div class="border-b border-emerald-500/20 pb-4 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-emerald-400 flex items-center gap-2 mono-font">
+                                <span>⚡</span> MATRIX-ТЕРМІНАЛ
+                            </h2>
+                            <p class="text-xs text-emerald-500/70 mt-1 mono-font">Помилки неприпустимі. Деактивуйте ядро загрози.</p>
+                        </div>
+                        <span class="bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-mono text-xs px-2 py-1 rounded">
+                            ЯДРО: V_LOCK_2026
+                        </span>
+                    </div>
+
+                    <!-- Challenge Selectors -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <button id="node-btn-1" onclick="loadNode(1)" class="p-3 bg-emerald-950/40 border border-emerald-500/40 text-emerald-400 text-xs font-mono rounded-lg hover:bg-emerald-950/80 transition-all text-center">
+                            ВУЗОЛ 01: ШИФР
+                        </button>
+                        <button id="node-btn-2" onclick="loadNode(2)" class="p-3 bg-slate-950/60 border border-slate-800 text-slate-500 text-xs font-mono rounded-lg hover:border-emerald-500/20 transition-all text-center" disabled>
+                            ВУЗОЛ 02: АЛГОРИТМ
+                        </button>
+                        <button id="node-btn-3" onclick="loadNode(3)" class="p-3 bg-slate-950/60 border border-slate-800 text-slate-500 text-xs font-mono rounded-lg hover:border-emerald-500/20 transition-all text-center" disabled>
+                            ВУЗОЛ 03: БЕЗПЕКА
+                        </button>
+                    </div>
+
+                    <!-- Cyber Node Challenge Area -->
+                    <div class="bg-black/80 border border-emerald-500/30 rounded-xl p-5 min-h-[250px] flex flex-col justify-between">
+                        <div id="node-intro">
+                            <h3 class="text-emerald-300 font-bold mono-font text-sm mb-2" id="node-title">Виберіть Вузол для зламу</h3>
+                            <p class="text-xs text-slate-400" id="node-desc">Почніть із Вузла 01. Розв'яжіть завдання, щоб розблокувати наступні системи безпеки.</p>
+                        </div>
+
+                        <!-- Mini Game Dynamic Content inside the Terminal -->
+                        <div id="node-playground" class="my-4 py-2 border-y border-emerald-500/10 min-h-[140px] flex flex-col justify-center">
+                            <!-- Injected JS puzzles -->
+                            <div class="text-center text-slate-500 font-mono text-xs">
+                                Термінал готовий до введення даних...
+                            </div>
+                        </div>
+
+                        <!-- Feedback and Submit Inside Node -->
+                        <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+                            <div id="node-hint" class="text-[11px] text-yellow-400 font-mono"></div>
+                            <div class="flex gap-2 w-full sm:w-auto justify-end">
+                                <button id="use-cheat-btn" onclick="useCheatCode()" class="hidden bg-indigo-950 border border-indigo-500 text-indigo-400 font-mono text-xs px-3 py-2 rounded-lg hover:bg-indigo-900 transition-all">
+                                    Використати Секретний код 🔑
+                                </button>
+                                <button id="node-submit-btn" onclick="submitNodeAnswer()" class="bg-emerald-500 text-slate-950 font-mono font-bold text-xs px-5 py-2.5 rounded-lg hover:bg-emerald-400 transition-all">
+                                    Ввести команду зламу
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CONGRATULATIONS / MISSION ACCOMPLISHED SCREEN -->
+        <div id="screen-victory" class="hidden bg-slate-950 border-2 border-emerald-400 rounded-3xl p-8 md:p-12 text-center max-w-2xl mx-auto shadow-2xl relative overflow-hidden">
+            <!-- Confetti style background decoration -->
+            <div class="absolute inset-0 bg-gradient-to-b from-emerald-500/10 to-transparent pointer-events-none"></div>
+            
+            <span class="text-6xl animate-bounce inline-block mb-6">🎉🌴☀️</span>
+            <h2 class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-500 mb-4">
+                МІСІЮ ВИКОНАНО!
+            </h2>
+            <p class="text-emerald-300 font-mono text-sm uppercase tracking-widest mb-6">ВІРУС "LOCK-SUMMER" ДЕАКТИВОВАНО НА 100%</p>
+            
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-left mb-6 space-y-4 max-w-md mx-auto">
+                <p class="text-slate-300 text-sm">
+                    Вітаємо, команду <strong id="victory-team-name" class="text-emerald-400">Переможці</strong>! Завдяки вашим знанням з інформатики шкільні сервери в безпеці, а канікули офіційно стартують!
+                </p>
+                <div class="border-t border-slate-800 pt-4 text-xs text-slate-400 space-y-2">
+                    <p class="flex justify-between"><span>Накопичено Розумників:</span> <strong id="victory-score" class="text-amber-400 font-mono">0 💎</strong></p>
+                    <p class="flex justify-between"><span>Завершено вузлів зламу:</span> <strong class="text-emerald-400 font-mono">3 / 3</strong></p>
+                    <p id="victory-badge" class="flex justify-between text-yellow-400 font-bold hidden"><span>Особливе звання:</span> <span>Cyber-Master 🏆</span></p>
+                </div>
+            </div>
+
+            <div class="flex gap-4 justify-center">
+                <button onclick="restartQuest()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3 rounded-xl transition-all text-sm">
+                    Почати знову 🔄
+                </button>
+                <button onclick="window.print()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all text-sm shadow-lg flex items-center gap-2">
+                    💾 Роздрукувати сертифікат
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 p-4 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p>© 2026 Інтерактивний урок-квест "Скарби року". Для учнів 5-х класів.</p>
+            <p class="text-emerald-500/50 font-mono">Система стабільна. Безпечне з'єднання.</p>
+        </div>
+    </footer>
+
+    <!-- JS LOGIC -->
+    <script>
+        // State management
+        const state = {
+            teamName: '',
+            score: 0,
+            virusLevel: 100,
+            inventory: [],
+            completedLots: [],
+            activeLotId: null,
+            activeNodeId: null,
+            nodeStatus: {
+                1: 'locked', // locked, unlocked, solved
+                2: 'locked',
+                3: 'locked'
+            },
+            cheatedThisNode: false
+        };
+
+        // Static questions for Auction
+        const auctionQuestions = {
+            1: {
+                title: 'Лот №1: Таємничий лист',
+                question: 'На пошту прийшов лист: "Ви виграли мільйон! Натисніть сюди". Що треба зробити відповідно до правил безпечного інтернету?',
+                options: [
+                    { text: 'Одразу відкрити посилання та забрати свій приз', correct: false },
+                    { text: 'Надіслати листа друзям, щоб поділитися радістю', correct: false },
+                    { text: 'Не відкривати, видалити лист, бо це шахрайство (фішинг)', correct: true }
+                ],
+                points: 15
+            },
+            2: {
+                title: 'Лот №2: "Мозок" комп\'ютера',
+                question: 'Яка складова комп\'ютера виконує всі математичні та логічні операції, обробляє дані та координує роботу пристроїв?',
+                options: [
+                    { text: 'Оперативна пам\'ять (ОЗУ)', correct: false },
+                    { text: 'Процесор (CPU)', correct: true },
+                    { text: 'Жорсткий диск (HDD)', correct: false }
+                ],
+                points: 20
+            },
+            3: {
+                title: 'Лот №3: Рудий Спрайт',
+                question: 'Як в середовищі візуального програмування Scratch називають блок, що дозволяє повторювати дії безкінечно або фіксовану кількість разів?',
+                options: [
+                    { text: 'Цикл (Повторити)', correct: true },
+                    { text: 'Розгалуження (Якщо... то)', correct: false },
+                    { text: 'Слідування (Крок за кроком)', correct: false }
+                ],
+                points: 25
+            },
+            4: {
+                title: 'Лот №4: Клавіші-рятівники',
+                question: 'У текстовому редакторі Word вам потрібно швидко скопіювати абзац. Яку комбінацію гарячих клавіш ви використаєте?',
+                options: [
+                    { text: 'Ctrl + V', correct: false },
+                    { text: 'Ctrl + C', correct: true },
+                    { text: 'Ctrl + X', correct: false }
+                ],
+                points: 15
+            }
+        };
+
+        // Static challenges for Matrix nodes
+        const nodeChallenges = {
+            1: {
+                title: 'Вузол 01: Розшифруйте пароль',
+                desc: 'Знайдіть логічну закономірність та введіть наступне число у коді безпеки: 2, 4, 8, 16, ...',
+                hint: 'Кожне наступне число вдвічі більше за попереднє. Формула ступеню двійки.',
+                solution: '32'
+            },
+            2: {
+                title: 'Вузол 02: Алгоритм руху Scratch-кота',
+                desc: 'Кіт стоїть у точці (0,0). Йому дали команди: "Переміститись на 50 кроків", "Повернути праворуч на 90 градусів", "Переміститись на 30 кроків". Яка фігура утворилася б, якби він повністю замкнув цей цикл 4 рази зі збереженням рівних сторін?',
+                hint: 'Поворот на 90 градусів чотири рази зазвичай створює...',
+                options: [
+                    { text: 'Трикутник', correct: false },
+                    { text: 'Прямокутник / Квадрат', correct: true },
+                    { text: 'Коло', correct: false }
+                ],
+                solution: 'Прямокутник / Квадрат'
+            },
+            3: {
+                title: 'Вузол 03: Парольна безпека',
+                desc: 'Який із цих паролів вважається найнадійнішим для захисту вашого акаунту від зламу?',
+                hint: 'Надійний пароль містить великі, малі літери, цифри та спецсимволи.',
+                options: [
+                    { text: 'qwerty12345', correct: false },
+                    { text: 'Ivan2015', correct: false },
+                    { text: 'K1b3r_S7ar5!', correct: true }
+                ],
+                solution: 'K1b3r_S7ar5!'
+            }
+        };
+
+        // Synthesizer Audio Effects using Web Audio API
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playTone(freq, type, duration) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.currentTarget || audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'sine', 0.15); // C5
+            setTimeout(() => playTone(659.25, 'sine', 0.15), 100); // E5
+            setTimeout(() => playTone(783.99, 'sine', 0.3), 200); // G5
+        }
+
+        function playErrorSound() {
+            playTone(150, 'sawtooth', 0.3);
+        }
+
+        function playVictorySound() {
+            const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
+            notes.forEach((note, index) => {
+                setTimeout(() => playTone(note, 'triangle', 0.2), index * 150);
+            });
+        }
+
+        // Terminal Log helper
+        function addLog(text, type = 'info') {
+            const logsContainer = document.getElementById('terminal-logs');
+            if (!logsContainer) return;
+            
+            const timestamp = new Date().toLocaleTimeString();
+            let color = 'text-emerald-400';
+            let prefix = '[⚙️]';
+            
+            if (type === 'success') {
+                color = 'text-emerald-300 font-bold';
+                prefix = '[✅]';
+            } else if (type === 'error') {
+                color = 'text-red-400 font-bold';
+                prefix = '[🚨]';
+            } else if (type === 'warning') {
+                color = 'text-yellow-400';
+                prefix = '[⚠️]';
+            } else if (type === 'action') {
+                color = 'text-indigo-400';
+                prefix = '[💰]';
+            }
+            
+            logsContainer.innerHTML += `<div class="${color} py-0.5"><span class="text-slate-500 font-mono">${timestamp}</span> ${prefix} ${text}</div>`;
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+        }
+
+        // Initialize state
+        function updateUI() {
+            document.getElementById('score-display').textContent = state.score;
+            document.getElementById('virus-level').textContent = `Загроза: ${state.virusLevel}%`;
+            
+            // Render inventory
+            const invContainer = document.getElementById('inventory-list');
+            if (state.inventory.length === 0) {
+                invContainer.innerHTML = `<span class="text-slate-500 italic">Поки що пусто... Заробіть гроші на Аукціоні!</span>`;
+            } else {
+                invContainer.innerHTML = state.inventory.map(item => {
+                    let icon = '🎁';
+                    let label = item;
+                    if (item === 'shield') { icon = '🛡️'; label = 'Антивірусний щит'; }
+                    if (item === 'code') { icon = '🔑'; label = 'Секретний код зламу'; }
+                    if (item === 'certificate') { icon = '🏆'; label = 'Звання "Cyber-Master"'; }
+                    if (item === 'talisman') { icon = '🍦'; label = 'Талісман Канікул'; }
+                    return `<span class="bg-indigo-950/80 border border-indigo-500/50 text-indigo-300 px-3 py-1.5 rounded-full flex items-center gap-1.5">${icon} ${label}</span>`;
+                }).join('');
+            }
+
+            // Update node buttons state in the terminal
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`node-btn-${i}`);
+                if (!btn) continue;
+                
+                if (state.nodeStatus[i] === 'solved') {
+                    btn.className = "p-3 bg-emerald-500/20 border border-emerald-500 text-emerald-300 text-xs font-mono rounded-lg hover:bg-emerald-500/30 transition-all text-center";
+                    btn.disabled = false;
+                    btn.innerHTML = `ВУЗОЛ 0${i}: Ок ✔️`;
+                } else if (state.nodeStatus[i] === 'unlocked') {
+                    btn.className = "p-3 bg-emerald-950/40 border border-emerald-500/40 text-emerald-400 text-xs font-mono rounded-lg hover:bg-emerald-950/80 transition-all text-center";
+                    btn.disabled = false;
+                    btn.innerHTML = `ВУЗОЛ 0${i}: ДОСТУПНИЙ`;
+                } else {
+                    btn.className = "p-3 bg-slate-950/60 border border-slate-800 text-slate-500 text-xs font-mono rounded-lg hover:border-emerald-500/20 transition-all text-center";
+                    btn.disabled = true;
+                    btn.innerHTML = `ВУЗОЛ 0${i}: БЛОК 🔒`;
+                }
+            }
+        }
+
+        // Start Quest
+        function startQuest() {
+            const nameInput = document.getElementById('team-name').value.trim();
+            if (!nameInput) {
+                document.getElementById('intro-error').classList.remove('hidden');
+                playErrorSound();
+                return;
+            }
+            
+            state.teamName = nameInput;
+            state.nodeStatus[1] = 'unlocked'; // First node open at start
+            
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('gameplay-area').classList.remove('hidden');
+            
+            addLog(`Вітаємо, ${state.teamName}! Ви успішно підключилися до системи.`, 'success');
+            addLog(`Сервери школи заблоковано на 100%. Потрібно знайти ключі дешифрування.`, 'warning');
+            addLog(`Порада: Загляньте в "Аукціон знань" для першого капіталу!`, 'info');
+            
+            updateUI();
+        }
+
+        // Navigation
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.getElementById('tab-auction').classList.add('hidden');
+            document.getElementById('tab-shop').classList.add('hidden');
+            document.getElementById('tab-matrix').classList.add('hidden');
+            
+            // Remove active styles from nav buttons
+            const navs = ['auction', 'shop', 'matrix'];
+            navs.forEach(nav => {
+                const btn = document.getElementById(`nav-btn-${nav}`);
+                btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-700');
+                btn.classList.add('bg-slate-950', 'text-slate-400', 'border-slate-900');
+            });
+
+            // Show selected tab
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-btn-${tabName}`);
+            activeBtn.classList.remove('bg-slate-950', 'text-slate-400', 'border-slate-900');
+            activeBtn.classList.add('bg-slate-900', 'text-white', 'border-slate-700');
+
+            addLog(`Перехід у розділ: ${tabName.toUpperCase()}`, 'info');
+        }
+
+        // Lot Selection & Processing
+        function openLot(lotId) {
+            if (state.completedLots.includes(lotId)) {
+                addLog(`Цей лот вже викуплено вами! Спробуйте інший.`, 'warning');
+                return;
+            }
+
+            state.activeLotId = lotId;
+            const lot = auctionQuestions[lotId];
+            
+            document.getElementById('lot-question-box').classList.remove('hidden');
+            document.getElementById('active-lot-title').textContent = `${lot.title} (Вартість лоту: +${lot.points} Розумників)`;
+            document.getElementById('active-lot-question').textContent = lot.question;
+            document.getElementById('lot-feedback').textContent = '';
+            
+            // Generate options
+            const optionsContainer = document.getElementById('active-lot-options');
+            optionsContainer.innerHTML = lot.options.map((opt, index) => `
+                <label class="flex items-center gap-3 bg-slate-950 border border-slate-800 p-3 rounded-lg cursor-pointer hover:border-amber-500/40 transition-all">
+                    <input type="radio" name="lot-option" value="${index}" class="text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700">
+                    <span class="text-xs text-slate-300">${opt.text}</span>
+                </label>
+            `).join('');
+            
+            addLog(`Розпочато торги за Лот №${lotId}`, 'info');
+        }
+
+        function closeLot() {
+            document.getElementById('lot-question-box').classList.add('hidden');
+            state.activeLotId = null;
+        }
+
+        function submitLotAnswer() {
+            if (state.activeLotId === null) return;
+            
+            const selectedOpt = document.querySelector('input[name="lot-option"]:checked');
+            if (!selectedOpt) {
+                document.getElementById('lot-feedback').className = "text-xs font-semibold text-red-400";
+                document.getElementById('lot-feedback').textContent = "Оберіть варіант відповіді!";
+                playErrorSound();
+                return;
+            }
+            
+            const lot = auctionQuestions[state.activeLotId];
+            const answerIndex = parseInt(selectedOpt.value);
+            const isCorrect = lot.options[answerIndex].correct;
+            
+            if (isCorrect) {
+                state.score += lot.points;
+                state.completedLots.push(state.activeLotId);
+                
+                document.getElementById('lot-feedback').className = "text-xs font-semibold text-emerald-400";
+                document.getElementById('lot-feedback').textContent = `Правильно! Ви заслужили ${lot.points} Розумників.`;
+                
+                addLog(`Успішна відповідь на Лот №${state.activeLotId}! +${lot.points} 💎 на баланс.`, 'success');
+                playSuccessSound();
+                
+                // Color the lot card green
+                document.getElementById(`lot-card-${state.activeLotId}`).className = "border border-emerald-500/30 bg-emerald-950/10 p-4 rounded-xl flex flex-col justify-between opacity-80";
+                document.getElementById(`lot-btn-${state.activeLotId}`).textContent = "ЛОТ ВИКУПЛЕНО";
+                document.getElementById(`lot-btn-${state.activeLotId}`).disabled = true;
+                document.getElementById(`lot-btn-${state.activeLotId}`).className = "w-full bg-emerald-900/30 text-emerald-500 border border-emerald-500/20 font-bold text-xs py-2 rounded-lg cursor-not-allowed";
+
+                setTimeout(() => {
+                    closeLot();
+                }, 1500);
+            } else {
+                document.getElementById('lot-feedback').className = "text-xs font-semibold text-red-400";
+                document.getElementById('lot-feedback').textContent = "Невірна відповідь! Спробуйте подумати ще раз.";
+                addLog(`Помилка у Лоті №${state.activeLotId}. Спробуйте ще раз!`, 'error');
+                playErrorSound();
+            }
+            
+            updateUI();
+        }
+
+        // Shop actions
+        function buyItem(itemKey, price) {
+            if (state.score < price) {
+                addLog(`Недостатньо Розумників! Потрібно ще ${price - state.score} 💎. Пройдіть додаткові тести на Аукціоні.`, 'error');
+                playErrorSound();
+                return;
+            }
+
+            state.score -= price;
+            state.inventory.push(itemKey);
+            
+            playSuccessSound();
+            addLog(`Придбано предмет: ${itemKey.toUpperCase()} за ${price} Розумників!`, 'action');
+
+            if (itemKey === 'shield') {
+                // Instantly lowers virus threat
+                state.virusLevel = Math.max(0, state.virusLevel - 15);
+                addLog(`Застосовано Антивірусний щит! Рівень загрози зменшено до ${state.virusLevel}%.`, 'success');
+                checkVictoryCondition();
+            }
+
+            updateUI();
+        }
+
+        // Terminal Matrix Hack Logic
+        function loadNode(nodeId) {
+            state.activeNodeId = nodeId;
+            state.cheatedThisNode = false;
+            const node = nodeChallenges[nodeId];
+            
+            document.getElementById('node-title').textContent = node.title;
+            document.getElementById('node-desc').textContent = node.desc;
+            document.getElementById('node-hint').textContent = `Підказка: ${node.hint}`;
+            
+            // Check if user has "code" to bypass or helper
+            const hasCheatCode = state.inventory.includes('code');
+            const cheatBtn = document.getElementById('use-cheat-btn');
+            if (hasCheatCode) {
+                cheatBtn.classList.remove('hidden');
+            } else {
+                cheatBtn.classList.add('hidden');
+            }
+
+            const playground = document.getElementById('node-playground');
+            playground.innerHTML = '';
+
+            if (nodeId === 1) {
+                // Number input task
+                playground.innerHTML = `
+                    <div class="flex flex-col items-center gap-3">
+                        <span class="text-xs text-emerald-500 font-mono">Введіть числове значення розв'язку:</span>
+                        <input type="text" id="node-input-ans" placeholder="???" class="bg-black border border-emerald-500 text-center text-emerald-400 text-xl font-mono py-2 rounded w-40 focus:outline-none focus:ring-1 focus:ring-emerald-400">
+                    </div>
+                `;
+            } else if (nodeId === 2 || nodeId === 3) {
+                // Multiple choice option
+                playground.innerHTML = `
+                    <div class="space-y-2 max-w-md mx-auto w-full">
+                        ${node.options.map((opt, idx) => `
+                            <label class="flex items-center gap-3 bg-black/50 border border-emerald-500/20 p-2.5 rounded cursor-pointer hover:bg-emerald-950/30 hover:border-emerald-500/50 transition-all">
+                                <input type="radio" name="node-opt" value="${opt.text}" class="text-emerald-500 focus:ring-emerald-500 bg-black border-emerald-500">
+                                <span class="text-xs text-emerald-400 font-mono">${opt.text}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function useCheatCode() {
+            if (!state.inventory.includes('code')) return;
+            
+            // Remove code from inventory
+            const index = state.inventory.indexOf('code');
+            if (index > -1) {
+                state.inventory.splice(index, 1);
+            }
+            
+            const node = nodeChallenges[state.activeNodeId];
+            state.cheatedThisNode = true;
+            
+            addLog(`Використано Секретний код! Автоматичне дешифрування вузла...`, 'warning');
+            
+            if (state.activeNodeId === 1) {
+                document.getElementById('node-input-ans').value = node.solution;
+            } else {
+                const radios = document.getElementsByName('node-opt');
+                radios.forEach(radio => {
+                    if (radio.value === node.solution) {
+                        radio.checked = true;
+                    }
+                });
+            }
+            
+            document.getElementById('use-cheat-btn').classList.add('hidden');
+            updateUI();
+        }
+
+        function submitNodeAnswer() {
+            if (!state.activeNodeId) return;
+            
+            const node = nodeChallenges[state.activeNodeId];
+            let userAns = '';
+            
+            if (state.activeNodeId === 1) {
+                const inputVal = document.getElementById('node-input-ans');
+                if (inputVal) userAns = inputVal.value.trim();
+            } else {
+                const selected = document.querySelector('input[name="node-opt"]:checked');
+                if (selected) userAns = selected.value;
+            }
+
+            if (!userAns) {
+                addLog(`Введіть значення або оберіть варіант відповіді для деактивації!`, 'error');
+                playErrorSound();
+                return;
+            }
+
+            if (userAns.toLowerCase() === node.solution.toLowerCase()) {
+                // Correct answer!
+                state.nodeStatus[state.activeNodeId] = 'solved';
+                
+                // Unlock next node
+                if (state.activeNodeId < 3) {
+                    state.nodeStatus[state.activeNodeId + 1] = 'unlocked';
+                }
+                
+                // Reduce virus threat
+                const deduction = 25; // Each node solves 25% of the initial threat
+                state.virusLevel = Math.max(0, state.virusLevel - deduction);
+                
+                addLog(`ВУЗОЛ 0${state.activeNodeId} деактивовано успішно! Загрозу знижено на ${deduction}%.`, 'success');
+                playSuccessSound();
+
+                // Load next node or trigger completion
+                if (state.activeNodeId < 3) {
+                    setTimeout(() => {
+                        loadNode(state.activeNodeId + 1);
+                    }, 1500);
+                } else {
+                    addLog(`Усі вузли зламано. Здійснюється фінальна перезагрузка системи...`, 'success');
+                }
+                
+                checkVictoryCondition();
+            } else {
+                // Wrong answer
+                addLog(`ПОМИЛКА ЗЛАМУ ВУЗЛА 0${state.activeNodeId}! Спробуйте інші параметри системи.`, 'error');
+                playErrorSound();
+            }
+
+            updateUI();
+        }
+
+        function checkVictoryCondition() {
+            if (state.virusLevel <= 0) {
+                // Win
+                setTimeout(() => {
+                    document.getElementById('gameplay-area').classList.add('hidden');
+                    document.getElementById('screen-victory').classList.remove('hidden');
+                    document.getElementById('victory-team-name').textContent = state.teamName;
+                    
+                    // Add talisman bonus points if present
+                    if (state.inventory.includes('talisman')) {
+                        state.score += 10;
+                    }
+                    
+                    document.getElementById('victory-score').textContent = `${state.score} 💎`;
+                    
+                    // Show Badge if certificate was bought
+                    if (state.inventory.includes('certificate')) {
+                        document.getElementById('victory-badge').classList.remove('hidden');
+                    }
+                    
+                    playVictorySound();
+                }, 1000);
+            }
+        }
+
+        function restartQuest() {
+            // Reset state
+            state.teamName = '';
+            state.score = 0;
+            state.virusLevel = 100;
+            state.inventory = [];
+            state.completedLots = [];
+            state.activeLotId = null;
+            state.activeNodeId = null;
+            state.nodeStatus = {
+                1: 'locked',
+                2: 'locked',
+                3: 'locked'
+            };
+            
+            // Clean inputs
+            document.getElementById('team-name').value = '';
+            
+            // UI panels reset
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-intro').classList.remove('hidden');
+            document.getElementById('terminal-logs').innerHTML = '';
+            
+            // Reset auction buttons
+            for (let i = 1; i <= 4; i++) {
+                const lotCard = document.getElementById(`lot-card-${i}`);
+                if (lotCard) {
+                    lotCard.className = "border border-slate-800 bg-slate-900/50 p-4 rounded-xl flex flex-col justify-between transition-all hover:border-amber-500/40";
+                }
+                const lotBtn = document.getElementById(`lot-btn-${i}`);
+                if (lotBtn) {
+                    lotBtn.className = "w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 font-bold text-xs py-2 rounded-lg transition-all";
+                    lotBtn.textContent = "Зробити ставку знань";
+                    lotBtn.disabled = false;
+                }
+            }
+            
+            document.getElementById('lot-question-box').classList.add('hidden');
+            
+            updateUI();
+        }
+    </script>
+</body>
+</html>
